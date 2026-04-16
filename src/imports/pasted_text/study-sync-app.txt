@@ -1,0 +1,103 @@
+You are an expert Android developer. Build a COMPLETE, PRODUCTION-READY Android app called "StudySync" EXACTLY matching this specification for a student-only productivity app. This is for my academic minor project (sophomore AI&DS). Use Kotlin + Jetpack Compose (Material Design 3) for frontend, Firebase (Auth, Firestore, Cloud Messaging, Functions) for full backend. No extra features—exact match only. Make it fast, offline-capable where possible, with seed data.
+
+📱 StudySync – Final App Features (Single Role: Student)
+👤 1. User System (Student Only)
+Role: 🎓 Only Student
+Features:
+- Sign up / Login (Email or Google OAuth via Firebase Auth)
+- Personal profile (edit name, photo, bio)
+- Secure data storage (Firestore rules: private user data)
+
+🔒 2. Private Task & Assignment Manager (Personal productivity space—VISIBLE ONLY TO THE USER)
+Features:
+- Create tasks/assignments: Title, Description, Deadline (date picker), Priority (High/Medium/Low chip), Status (Pending/In Progress/Completed dropdown)
+- ✔️ Subtasks (checklist inside task: add/delete/check)
+- ✏️ Edit / delete tasks (swipe actions)
+- Sort/filter by priority/status/deadline
+🔐 Privacy Rule: Tasks completely private. Firestore rules ensure only creator sees them. No sharing.
+
+⏰ Reminder System (User-Controlled & Editable) – CRITICAL FEATURE
+Applies to: 📝 Tasks/Assignments (Private), 🎉 Events (Public)
+✍️ 1. Setting Reminder While Creating:
+During task/event creation, add: 🔔 Reminder Time field
+Options:
+- Exact date & time picker (e.g., March 30, 5:00 PM)
+- OR Quick presets: 10 min before, 1 hour before, 1 day before deadline/event date
+✏️ 2. Edit Reminder Later:
+In task/event detail/edit screen: Modify reminder time, add if none, or remove
+🔐 3. Reminder Behavior:
+- Tasks/Assignments: Only creator receives (private)
+- Events: Only the user who set reminder gets notified (personal, even if event public)
+🔔 4. Notification Types:
+- Tasks: “Your [Title] is due in 1 hour”, “Deadline approaching”
+- Events: “[Title] starts in 2 hours”, “Registration closes today”
+⚙️ 5. Smart Logic:
+- Store reminder timestamp in Firestore (per user-item)
+- Firebase Cloud Functions trigger FCM push at exact time
+- Works app closed/force-killed (FCM high priority)
+- Local AlarmManager fallback for offline/exact timing
+- User can toggle notifications in settings
+
+🏠 3. Smart Dashboard (Personalized home screen with Bottom Nav)
+Shows:
+- Today’s tasks (cards with reminder status)
+- Upcoming deadlines/reminders (countdown chips)
+- Recent events (public, with personal reminders)
+- Quick productivity summary (completed vs pending % pie chart, study time total)
+
+📚 4. Study Planner (Focus Mode tab)
+Features:
+- Create study sessions: Subject, Duration, Notes
+- ⏱️ Focus timer (Pomodoro: 25/5 min, customizable, foreground service)
+- Break reminders (local notifications via AlarmManager)
+- Daily study goals (input hours, track vs actual)
+
+🎉 5. Events & Opportunities Section (Public tab)
+Shared space. Firestore collection public read, write allowed for logged-in users.
+Includes: Hackathons 💻, Workshops 🛠️, Competitions 🏆, Seminars 🎤
+✍️ Event Posting:
+- Add event: Title, Description, Date & time (picker), Location, Registration link (optional), Reminder (user personal opt-in)
+- List view with search/filter by date/type
+- Each user can set personal reminder on any event they view/save
+🌍 Visibility: Events public; reminders personal.
+
+🔔 6. Smart Notifications & Reminders (Integrated above)
+Full coverage via user-set reminders + auto (e.g., overdue tasks).
+
+📊 7. Progress Tracker (Tab with charts)
+- Tasks completed vs pending (bar chart)
+- Study time tracking (line chart daily/weekly)
+- Reminder adherence stats (e.g., % on-time)
+
+⚙️ 8. Clean & Simple UI (Material Design 3)
+- Minimal: White/blue theme (primary: #2196F3), Roboto font
+- Bottom navigation: Dashboard, Tasks, Planner, Events, Tracker
+- FAB: + New Task (Tasks), + New Event (Events)
+- Cards elevation 4dp, fast lists (LazyColumn), DateTime pickers for reminders
+- Dark mode, responsive
+
+🔄 App Flow:
+1. Splash -> Login -> Dashboard
+2. Create/edit tasks/events with reminder setup
+3. Notifications fire personally
+4. Offline cache (Room: tasks/events/reminders)
+
+Technical Stack (MANDATORY):
+- Frontend: Jetpack Compose (Material 3), Navigation Compose, Hilt DI, ViewModel, Coil
+- Backend: Firebase Auth/Firestore/FCM/Functions (reminder triggers: cron-like on timestamp)
+- Local: Room DB (offline), WorkManager (sync), AlarmManager (local reminders)
+- Charts: MPAndroidChart Compose
+- Permissions: POST_NOTIFICATIONS (Android 13+), SCHEDULE_EXACT_ALARM, USE_EXACT_ALARM
+- Firestore Rules: tasks/{id}: read/write if userId==auth.uid; events/{id}: read any logged-in, write any logged-in, reminders/{userId}/{itemId}: private
+
+Deliverables (ZIP-ready):
+1. Full Android Studio project (all gradle/files)
+2. Code: Screens, ViewModels, Repos, Firebase init, Cloud Functions (Node.js for reminders)
+3. Rules/Functions deploy scripts
+4. Seed: 5 private tasks (with reminders), 5 public events (2 with personal reminders)
+5. Build APK instructions, test plan (multi-user privacy, reminders fire accurately)
+6. Screenshots of reminder UI flows
+
+App Icon: Blue book + bell. Package: com.studysync.app
+
+Build FULL app NOW. Output organized code/files with UI previews. Demo-ready post-Firebase setup. NO DEVIATIONS.
